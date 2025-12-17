@@ -1,0 +1,70 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* Background handled by index.css */
+}
+
+.login-card {
+  background: #1C2541; /* Dark Navy Slate - Card background */
+  border-radius: 10px;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  animation: slideUp 0.5s ease;
+  border: 1px solid #2E3A59; /* Blue-Gray - Card border */
+  color: #EAEAEA; /* Soft Off-White - Primary Text */
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h1 {
+  color: #EAEAEA; /* Soft Off-White - Heading text */
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.login-header p {
+  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  font-size: 14px;
+}
+
+.login-form {
+  margin-top: 30px;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  font-size: 14px;
+}
+
+.login-footer a {
+  color: #3A6F5B; /* Dark Sage Green */
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-footer a:hover {
+  text-decoration: underline;
+  color: #4F8A74; /* Muted Teal Green - Hover */
+}
