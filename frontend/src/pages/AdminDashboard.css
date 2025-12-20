@@ -6,20 +6,23 @@
 }
 
 .admin-nav {
-  background: #1C2541; /* Dark Navy Slate - Navbar/Sidebar */
+  background: #1C2541;
+  /* Dark Navy Slate - Navbar/Sidebar */
   padding: 16px 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #2E3A59; /* Blue-Gray - Borders */
+  border-bottom: 1px solid #2E3A59;
+  /* Blue-Gray - Borders */
   position: sticky;
   top: 0;
   z-index: 100;
 }
 
 .nav-brand h2 {
-  color: #EAEAEA; /* Soft Off-White - Text/icons */
+  color: #EAEAEA;
+  /* Soft Off-White - Text/icons */
   font-size: 20px;
   font-weight: 600;
 }
@@ -31,7 +34,8 @@
 }
 
 .nav-user span {
-  color: #EAEAEA; /* Soft Off-White - Text/icons */
+  color: #EAEAEA;
+  /* Soft Off-White - Text/icons */
   font-size: 14px;
   font-weight: 500;
 }
@@ -47,14 +51,16 @@
 }
 
 .dashboard-header h1 {
-  color: #EAEAEA; /* Soft Off-White - Primary Text */
+  color: #EAEAEA;
+  /* Soft Off-White - Primary Text */
   font-size: 32px;
   font-weight: 700;
   margin-bottom: 8px;
 }
 
 .dashboard-header p {
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
   font-size: 16px;
 }
 
@@ -67,11 +73,13 @@
 }
 
 .stat-card {
-  background: #1C2541; /* Dark Navy Slate - Card background */
+  background: #1C2541;
+  /* Dark Navy Slate - Card background */
   border-radius: 10px;
   padding: 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  border: 1px solid #2E3A59; /* Blue-Gray - Card border */
+  border: 1px solid #2E3A59;
+  /* Blue-Gray - Card border */
   display: flex;
   align-items: center;
   gap: 16px;
@@ -87,7 +95,8 @@
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: #3A6F5B; /* Dark Sage Green - Primary Accent */
+  background: #3A6F5B;
+  /* Dark Sage Green - Primary Accent */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,24 +105,28 @@
 }
 
 .stat-info h3 {
-  color: #EAEAEA; /* Soft Off-White - Primary Text */
+  color: #EAEAEA;
+  /* Soft Off-White - Primary Text */
   font-size: 28px;
   font-weight: 700;
   margin-bottom: 4px;
 }
 
 .stat-info p {
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
   font-size: 14px;
 }
 
 /* Ads Management */
 .ads-management {
-  background: #1C2541; /* Dark Navy Slate - Card background */
+  background: #1C2541;
+  /* Dark Navy Slate - Card background */
   border-radius: 10px;
   padding: 24px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  border: 1px solid #2E3A59; /* Blue-Gray - Card border */
+  border: 1px solid #2E3A59;
+  /* Blue-Gray - Card border */
 }
 
 .section-header {
@@ -124,7 +137,8 @@
 }
 
 .section-header h2 {
-  color: #EAEAEA; /* Soft Off-White - Heading text */
+  color: #EAEAEA;
+  /* Soft Off-White - Heading text */
   font-size: 24px;
   font-weight: 600;
 }
@@ -141,7 +155,8 @@
 }
 
 .ads-table thead {
-  background: #0B132B; /* Deep Midnight Blue */
+  background: #0B132B;
+  /* Deep Midnight Blue */
 }
 
 .ads-table th {
@@ -149,20 +164,25 @@
   text-align: left;
   font-size: 12px;
   font-weight: 600;
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  border-bottom: 2px solid #2E3A59; /* Blue-Gray - Borders */
+  border-bottom: 2px solid #2E3A59;
+  /* Blue-Gray - Borders */
 }
 
 .ads-table td {
   padding: 16px;
-  border-bottom: 1px solid #2E3A59; /* Blue-Gray - Borders */
-  color: #EAEAEA; /* Soft Off-White - Primary Text */
+  border-bottom: 1px solid #2E3A59;
+  /* Blue-Gray - Borders */
+  color: #EAEAEA;
+  /* Soft Off-White - Primary Text */
 }
 
 .ads-table tbody tr:hover {
-  background: rgba(58, 111, 91, 0.1); /* Dark Sage Green with opacity */
+  background: rgba(58, 111, 91, 0.1);
+  /* Dark Sage Green with opacity */
 }
 
 .ad-thumbnail {
@@ -170,7 +190,8 @@
   height: 60px;
   object-fit: cover;
   border-radius: 10px;
-  border: 1px solid #2E3A59; /* Blue-Gray - Borders */
+  border: 1px solid #2E3A59;
+  /* Blue-Gray - Borders */
 }
 
 .ad-title-cell {
@@ -180,14 +201,17 @@
 }
 
 .ad-title-cell strong {
-  color: #EAEAEA; /* Soft Off-White - Primary Text */
+  color: #EAEAEA;
+  /* Soft Off-White - Primary Text */
   font-size: 14px;
 }
 
 .ad-category {
   font-size: 12px;
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
-  background: #0B132B; /* Deep Midnight Blue */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
+  background: #0B132B;
+  /* Deep Midnight Blue */
   padding: 2px 8px;
   border-radius: 10px;
   display: inline-block;
@@ -204,23 +228,37 @@
 }
 
 .status-active {
-  background: rgba(79, 138, 116, 0.2); /* Deep Sage with opacity */
-  color: #4F8A74; /* Deep Sage - Success */
+  background: rgba(79, 138, 116, 0.2);
+  /* Deep Sage with opacity */
+  color: #4F8A74;
+  /* Deep Sage - Success */
 }
 
 .status-inactive {
-  background: rgba(139, 47, 47, 0.2); /* Muted Red with opacity */
-  color: #8B2F2F; /* Muted Red - Error */
+  background: rgba(139, 47, 47, 0.2);
+  /* Muted Red with opacity */
+  color: #8B2F2F;
+  /* Muted Red - Error */
 }
 
 .status-pending {
-  background: rgba(192, 139, 58, 0.2); /* Warning with opacity */
-  color: #C08B3A; /* Warning */
+  background: rgba(192, 139, 58, 0.2);
+  /* Warning with opacity */
+  color: #C08B3A;
+  /* Warning */
+}
+
+.status-paused {
+  background: rgba(230, 126, 34, 0.2);
+  /* Orange with opacity */
+  color: #E67E22;
+  /* Orange */
 }
 
 .date-range {
   font-size: 12px;
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
 }
 
 .action-buttons {
@@ -231,7 +269,8 @@
 .no-ads {
   text-align: center;
   padding: 48px;
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
 }
 
 /* Profile Section */
@@ -243,8 +282,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #0B132B; /* Deep Midnight Blue */
-  border: 2px solid #2E3A59; /* Blue-Gray - Borders */
+  background: #0B132B;
+  /* Deep Midnight Blue */
+  border: 2px solid #2E3A59;
+  /* Blue-Gray - Borders */
 }
 
 .profile-avatar {
@@ -264,8 +305,10 @@
   margin: 0 auto 16px;
   border-radius: 50%;
   overflow: hidden;
-  background: #0B132B; /* Deep Midnight Blue */
-  border: 3px solid #2E3A59; /* Blue-Gray - Borders */
+  background: #0B132B;
+  /* Deep Midnight Blue */
+  border: 3px solid #2E3A59;
+  /* Blue-Gray - Borders */
 }
 
 .profile-preview img {
@@ -290,28 +333,34 @@
   right: 0;
   width: 36px;
   height: 36px;
-  background: #3A6F5B; /* Dark Sage Green - Primary Accent */
+  background: #3A6F5B;
+  /* Dark Sage Green - Primary Accent */
   color: white;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border: 3px solid #1C2541; /* Dark Navy Slate */
+  border: 3px solid #1C2541;
+  /* Dark Navy Slate */
   transition: background 0.2s ease;
 }
 
 .upload-btn:hover {
-  background: #4F8A74; /* Muted Teal Green - Hover/Active Accent */
+  background: #4F8A74;
+  /* Muted Teal Green - Hover/Active Accent */
 }
 
 .chart-placeholder {
   text-align: center;
   padding: 48px;
-  color: #B0B7C3; /* Muted Gray - Secondary Text */
-  background: #1C2541; /* Dark Navy Slate - Card background */
+  color: #B0B7C3;
+  /* Muted Gray - Secondary Text */
+  background: #1C2541;
+  /* Dark Navy Slate - Card background */
   border-radius: 10px;
-  border: 1px solid #2E3A59; /* Blue-Gray - Card border */
+  border: 1px solid #2E3A59;
+  /* Blue-Gray - Card border */
 }
 
 /* Responsive */
@@ -342,4 +391,3 @@
     flex-wrap: wrap;
   }
 }
-

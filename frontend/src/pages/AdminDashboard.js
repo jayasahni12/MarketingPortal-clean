@@ -232,7 +232,7 @@ const AdminDashboard = () => {
 
   const toggleAdStatus = async (ad) => {
     try {
-      const newStatus = ad.status === 'active' ? 'inactive' : 'active';
+      const newStatus = ad.status === 'active' ? 'paused' : 'active';
       await axios.put(`http://localhost:5000/api/ads/${ad._id}`, { ...ad, status: newStatus });
       fetchAds();
     } catch (error) {
@@ -252,7 +252,7 @@ const AdminDashboard = () => {
     <div className="admin-dashboard">
       <nav className="admin-nav">
         <div className="nav-brand">
-          <h2>Marketing E-Portal Admin</h2>
+          <h2>AdVantage Admin</h2>
         </div>
         <div className="nav-user">
           <div className="profile-image-container" style={{ width: '40px', height: '40px' }}>
@@ -319,6 +319,24 @@ const AdminDashboard = () => {
               <h3>{ads.filter(ad => ad.status === 'active').length}</h3>
               <p>Active Campaigns</p>
             </div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-icon">
+              <FiEye />
+            </div>
+            <div className="stat-info">
+              <h3>{ads.reduce((acc, curr) => acc + (curr.impressions || 0), 0)}</h3>
+              <p>Total Views</p>
+            </div>
+          </div>
+          <div className="stat-card">
+             <div className="stat-icon">
+               <FiBarChart2 />
+             </div>
+             <div className="stat-info">
+               <h3>{ads.length}</h3>
+               <p>Total Campaigns</p>
+             </div>
           </div>
         </div>
         
@@ -444,6 +462,7 @@ const AdminDashboard = () => {
                         onChange={handleInputChange}
                       >
                         <option value="active">Active</option>
+                        <option value="paused">Paused</option>
                         <option value="inactive">Inactive</option>
                         <option value="pending">Pending</option>
                       </select>
@@ -474,13 +493,16 @@ const AdminDashboard = () => {
                     </div>
                     <div className="form-group">
                       <label>Priority</label>
-                      <input
-                        type="number"
+                      <select
                         name="priority"
                         value={formData.priority}
                         onChange={handleInputChange}
-                        min="0"
-                      />
+                      >
+                        <option value="3">High</option>
+                        <option value="2">Medium</option>
+                        <option value="1">Low</option>
+                        <option value="0">Default</option>
+                      </select>
                     </div>
                   </div>
                   <div className="form-actions">
@@ -516,8 +538,10 @@ const AdminDashboard = () => {
                     <th>Image</th>
                     <th>Title</th>
                     <th>Status</th>
+                    <th>Priority</th>
+                    <th>Views</th>
                     <th>Clicks</th>
-                    <th>Impressions</th>
+                    <th>CTR</th>
                     <th>Date Range</th>
                     <th>Actions</th>
                   </tr>
@@ -546,8 +570,16 @@ const AdminDashboard = () => {
                           {ad.status}
                         </span>
                       </td>
-                      <td>{ad.clicks || 0}</td>
+                      <td>
+                        {ad.priority === 3 ? 'High' : ad.priority === 2 ? 'Medium' : ad.priority === 1 ? 'Low' : 'Default'}
+                      </td>
                       <td>{ad.impressions || 0}</td>
+                      <td>{ad.clicks || 0}</td>
+                      <td>
+                        {ad.impressions > 0 
+                          ? `${((ad.clicks / ad.impressions) * 100).toFixed(1)}%` 
+                          : '0.0%'}
+                      </td>
                       <td>
                         <div className="date-range">
                           {new Date(ad.startDate).toLocaleDateString()} - {new Date(ad.endDate).toLocaleDateString()}
@@ -555,6 +587,13 @@ const AdminDashboard = () => {
                       </td>
                       <td>
                         <div className="action-buttons">
+                          <button
+                            onClick={() => navigate(`/admin/analytics/${ad._id}`)}
+                            className="btn-icon"
+                            title="View Analytics"
+                          >
+                            <FiBarChart2 />
+                          </button>
                           <button
                             onClick={() => toggleAdStatus(ad)}
                             className="btn-icon"

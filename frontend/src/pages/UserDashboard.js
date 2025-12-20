@@ -44,6 +44,15 @@ const UserDashboard = () => {
       }
       const response = await axios.get(url);
       setAds(response.data);
+      
+      // Track impressions for all loaded ads
+      const token = localStorage.getItem('token');
+      const config = { headers: { 'Authorization': `Bearer ${token}` } };
+      
+      response.data.forEach(ad => {
+        axios.post(`http://localhost:5000/api/ads/${ad._id}/impression`, {}, config)
+          .catch(err => console.error(`Error tracking impression for ad ${ad._id}`, err));
+      });
     } catch (error) {
       console.error('Error fetching ads:', error);
     } finally {
@@ -53,7 +62,13 @@ const UserDashboard = () => {
 
   const fetchUserProfile = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/users/profile');
+      const token = localStorage.getItem('token');
+      const config = {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      };
+      const response = await axios.get('http://localhost:5000/api/users/profile', config);
       setUserProfile(response.data);
       return response.data;
     } catch (error) {
@@ -95,7 +110,10 @@ const UserDashboard = () => {
         const formData = new FormData();
         formData.append('image', imageFile);
         const uploadRes = await axios.post('http://localhost:5000/api/uploads', formData, {
-          headers: { 'Content-Type': 'multipart/form-data' }
+          headers: { 
+            'Content-Type': 'multipart/form-data',
+            'Authorization': `Bearer ${localStorage.getItem('token')}`
+          }
         });
         avatarUrl = uploadRes.data.url;
       }
@@ -111,7 +129,14 @@ const UserDashboard = () => {
         }
       };
 
-      const response = await axios.put('http://localhost:5000/api/users/profile', updateData);
+      const token = localStorage.getItem('token');
+      const config = {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      };
+
+      const response = await axios.put('http://localhost:5000/api/users/profile', updateData, config);
       setUserProfile(response.data);
       setIsEditing(false);
       
@@ -128,7 +153,9 @@ const UserDashboard = () => {
 
   const handleAdClick = async (adId, targetUrl) => {
     try {
-      await axios.post(`http://localhost:5000/api/ads/${adId}/click`);
+      const token = localStorage.getItem('token');
+      const config = { headers: { 'Authorization': `Bearer ${token}` } };
+      await axios.post(`http://localhost:5000/api/ads/${adId}/click`, {}, config);
       window.open(targetUrl, '_blank');
     } catch (error) {
       console.error('Error tracking click:', error);
@@ -148,7 +175,7 @@ const UserDashboard = () => {
     <div className="user-dashboard">
       <nav className="dashboard-nav">
         <div className="nav-brand">
-          <h2>Marketing E-Portal</h2>
+          <h2>AdVantage</h2>
         </div>
         <div className="nav-user">
           <span>Welcome, {user?.name || 'User'}</span>
@@ -164,7 +191,7 @@ const UserDashboard = () => {
           <p>Discover the latest marketing campaigns and offers</p>
         </div>
 
-        {userProfile && (
+        {userProfile ? (
           <div className="profile-card card">
             <div className="profile-header">
               <div className="profile-image-container">
@@ -204,13 +231,23 @@ const UserDashboard = () => {
               )}
             </div>
           </div>
+        ) : (
+           <div className="profile-card card error-card" style={{border: '1px solid #ff4444', padding: '20px', textAlign: 'center'}}>
+             <div className="profile-header" style={{marginBottom: '10px'}}>
+               <h3 style={{color: '#ff4444'}}>Device Error: Profile Failed to Load</h3>
+             </div>
+             <p style={{color: '#ccc', marginBottom: '15px'}}>Could not retrieve profile data. Please check if the server is running.</p>
+             <button onClick={() => window.location.reload()} className="btn btn-secondary">Retry</button>
+           </div>
         )}
 
         <div className="ads-section">
           <h2>Featured Marketing Campaigns</h2>
           {ads.length === 0 ? (
             <div className="no-ads">
-              <p>No active campaigns at the moment. Check back later!</p>
+              <div style={{ fontSize: '48px', marginBottom: '16px' }}>📭</div>
+              <h3>No Campaigns Available</h3>
+              <p>Check back later for new offers and opportunities!</p>
             </div>
           ) : (
             <div className="ads-grid">

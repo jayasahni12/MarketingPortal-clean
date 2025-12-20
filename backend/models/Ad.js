@@ -24,7 +24,7 @@ const adSchema = new mongoose.Schema({
   },
   status: {
     type: String,
-    enum: ['active', 'inactive', 'pending'],
+    enum: ['active', 'inactive', 'paused', 'pending'],
     default: 'pending'
   },
   startDate: {

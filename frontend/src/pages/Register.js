@@ -33,8 +33,28 @@ const Register = () => {
       return;
     }
 
+    // Name Validation: Alphanumeric and spaces only
+    const nameRegex = /^[a-zA-Z0-9 ]+$/;
+    if (!nameRegex.test(formData.name)) {
+      setError('Name can only contain letters, numbers, and spaces');
+      return;
+    }
+
+    // Email Validation: Basic standard format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      setError('Please enter a valid email address');
+      return;
+    }
+
+    // Password Validation: At least one letter and one number
+    const passwordRegex = /^(?=.*[a-zA-Z])(?=.*[0-9])/;
     if (formData.password.length < 6) {
       setError('Password must be at least 6 characters');
+      return;
+    }
+    if (!passwordRegex.test(formData.password)) {
+      setError('Password must contain at least one letter and one number');
       return;
     }
 
@@ -70,7 +90,7 @@ const Register = () => {
       <div className="register-card">
         <div className="register-header">
           <h1>Create Account</h1>
-          <p>Join Marketing E-Portal today</p>
+          <p>Join AdVantage today</p>
         </div>
         
         {error && <div className="alert alert-error">{error}</div>}
